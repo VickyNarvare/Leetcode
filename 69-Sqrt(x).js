@@ -2,14 +2,16 @@
  * @param {number} x
  * @return {number}
  */
-var mySqrt = function(x) {
-    if(x==0 || x==1) return x;
-    let i ;
-    for(i=1;i*i<=x;i++){
-
-        if(i*i == x) return i;
-     
-        
+var mySqrt = function (x) {
+    // using binary search
+    let left = 1, right = x, ans = 0;
+    while (left <= right) {
+        mid = Math.floor((left + right) / 2)
+        if (mid <= Math.floor(x / mid)) {
+            ans = mid;
+            left = mid + 1;
+        }
+        else { right = mid - 1 };
     }
-    return i-1 ;
+    return ans
 };
